@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마인크래프트 명령어 검색기</title>
+<style>
+body{font-family:sans-serif;background:#111;color:#fff;padding:20px}
+.container{max-width:700px;margin:auto}
+select,input{width:100%;padding:10px;margin:10px 0;font-size:16px}
+.command{background:#1e1e1e;padding:10px;border-radius:8px;margin:6px 0}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>마인크래프트 명령어 검색기</h2>
+<select id="edition">
+<option value="java">자바 에디션</option>
+<option value="bedrock">베드락 에디션</option>
+</select>
+<input type="text" id="search" placeholder="명령어 검색...">
+<div id="results"></div>
+</div>
+<script>
+const commands={
+java:["/give","/summon","/tp","/effect","/gamemode","/time set day"],
+bedrock:["/give","/summon","/tp","/effect","/gamemode","/structure save"]};
+const editionEl=document.getElementById('edition');
+const searchEl=document.getElementById('search');
+const resultsEl=document.getElementById('results');
+function render(){
+const ed=editionEl.value;
+const q=searchEl.value.toLowerCase();
+resultsEl.innerHTML='';
+commands[ed].filter(c=>c.toLowerCase().includes(q)).forEach(cmd=>{
+const div=document.createElement('div');
+div.className='command';
+div.textContent=cmd;
+resultsEl.appendChild(div);
+});
+}
+editionEl.onchange=render;
+searchEl.oninput=render;
+render();
+</script>
+</body>
+</html>
